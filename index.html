@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcos Fermin Studio | Far Rockaway, Queens NY</title>
+  <meta name="description" content="Grabación profesional, mezcla, masterización y producción musical en Far Rockaway, Queens, NY. Professional recording studio.">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ─── RESET & TOKENS ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #c9a227;
+      --gold-lt:   #e8c84a;
+      --gold-dk:   #9a7b18;
+      --dark:      #070707;
+      --dark-2:    #101010;
+      --dark-3:    #181818;
+      --dark-4:    #222222;
+      --text:      #efefef;
+      --muted:     #888888;
+      --white:     #ffffff;
+      --green:     #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ─── UTILITY ────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; }
+    section    { padding: 6rem 2rem; }
+
+    .section-label {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .65rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.7rem);
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 54px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold-lt));
+      margin: 1.1rem auto 0;
+      border-radius: 2px;
+    }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+    /* ─── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(7,7,7,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,162,39,.15);
+      transition: padding .3s;
+    }
+
+    .navbar.scrolled { padding: .65rem 2rem; }
+
+    .nav-logo img { height: 46px; }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--dark-3);
+      border-radius: 20px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 4px 13px;
+      border: none;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .lang-btn.active { background: var(--gold); color: var(--dark); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('img/studio2.jpg') center/cover no-repeat;
+      filter: brightness(.22);
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-bg.ken-burns { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7,7,7,.25) 0%,
+        rgba(7,7,7,.05) 45%,
+        rgba(7,7,7,.75) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 2rem;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-logo {
+      width: 210px;
+      margin: 0 auto 2.25rem;
+      filter: drop-shadow(0 0 24px rgba(201,162,39,.45));
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(.8rem, 2vw, .95rem);
+      color: var(--gold);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: .95rem 2.4rem;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: 2px solid var(--gold);
+      transition: all .3s;
+    }
+
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: transparent;
+      color: var(--gold);
+      padding: .95rem 2.4rem;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: 2px solid var(--gold);
+      transition: all .3s;
+    }
+
+    .btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+    .scroll-arrow {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 1.3rem;
+      animation: bounce 2s infinite;
+      opacity: .7;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────── */
+    #about { background: var(--dark-2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap { position: relative; }
+
+    .about-img-wrap img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 4px;
+      filter: grayscale(15%);
+    }
+
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: -14px;
+      right: 14px; bottom: 14px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .about-text .section-header {
+      text-align: left;
+      margin-bottom: 1.75rem;
+    }
+
+    .about-text .section-divider { margin-left: 0; }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin-top: 1.75rem;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .85rem 1rem;
+      background: var(--dark-3);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .chip i { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+    .chip span { font-size: .82rem; font-weight: 600; }
+
+    /* ─── SERVICES ───────────────────────────────────── */
+    #services { background: var(--dark); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .svc-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 8px;
+      padding: 1.85rem;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold-lt));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s;
+    }
+
+    .svc-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201,162,39,.25);
+      box-shadow: 0 16px 40px rgba(0,0,0,.45);
+    }
+
+    .svc-card:hover::after { transform: scaleX(1); }
+
+    .svc-icon {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      background: rgba(201,162,39,.08);
+      border: 1px solid rgba(201,162,39,.18);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .svc-icon i { font-size: 1.3rem; color: var(--gold); }
+
+    .svc-name  { font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; }
+    .svc-desc  { font-size: .82rem; color: var(--muted); line-height: 1.7; margin-bottom: .9rem; }
+    .svc-price { font-size: 1.05rem; font-weight: 800; color: var(--gold); }
+
+    /* ─── VIDEOS ─────────────────────────────────────── */
+    #videos { background: var(--dark-2); }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .ig-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 9 / 16;
+      max-height: 600px;
+    }
+
+    .ig-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ─── GALLERY ────────────────────────────────────── */
+    #gallery { background: var(--dark-3); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 1;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .45s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s;
+    }
+
+    .gallery-item:hover .gallery-overlay { background: rgba(201,162,39,.18); }
+
+    .gallery-overlay i {
+      color: var(--white);
+      font-size: 1.8rem;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .gallery-item:hover .gallery-overlay i { opacity: 1; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-height: 85vh;
+      max-width: 90vw;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-size: 2rem;
+      color: var(--white);
+      cursor: pointer;
+      line-height: 1;
+      opacity: .8;
+      transition: opacity .2s;
+    }
+
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ─── PRICING ────────────────────────────────────── */
+    #pricing { background: var(--dark); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .price-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 8px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .3s, background .3s;
+    }
+
+    .price-card:hover {
+      border-color: rgba(201,162,39,.28);
+      background: var(--dark-3);
+    }
+
+    .price-name   { font-size: .92rem; font-weight: 700; color: var(--white); margin-bottom: .35rem; }
+    .price-amount { font-size: 1.45rem; font-weight: 900; color: var(--gold); margin-bottom: .7rem; }
+    .price-desc   { font-size: .8rem; color: var(--muted); line-height: 1.65; flex: 1; }
+
+    .pricing-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 2.5rem;
+    }
+
+    .pricing-note a {
+      color: var(--gold);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(201,162,39,.4);
+      transition: border-color .2s;
+    }
+
+    .pricing-note a:hover { border-color: var(--gold); }
+
+    /* ─── POLICIES ───────────────────────────────────── */
+    #policies { background: var(--dark-2); }
+
+    .policies-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .policy-item {
+      background: var(--dark-3);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .policy-hd {
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      cursor: pointer;
+      transition: background .2s;
+      user-select: none;
+    }
+
+    .policy-hd:hover { background: rgba(201,162,39,.06); }
+
+    .policy-num {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: .7rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .policy-name { font-size: .87rem; font-weight: 700; color: var(--white); flex: 1; }
+
+    .policy-chevron {
+      color: var(--gold);
+      font-size: .8rem;
+      transition: transform .3s;
+    }
+
+    .policy-item.open .policy-chevron { transform: rotate(180deg); }
+
+    .policy-bd {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+
+    .policy-item.open .policy-bd { max-height: 260px; }
+
+    .policy-bd p {
+      padding: 0 1.4rem 1.2rem;
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────── */
+    #contact { background: var(--dark); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 1.75rem;
+    }
+
+    .cinfo-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .cinfo-icon {
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      background: rgba(201,162,39,.08);
+      border: 1px solid rgba(201,162,39,.18);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cinfo-icon i { color: var(--gold); font-size: .95rem; }
+
+    .cinfo-text strong { display: block; font-size: .82rem; font-weight: 700; color: var(--white); margin-bottom: .15rem; }
+    .cinfo-text span   { font-size: .82rem; color: var(--muted); }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: var(--green);
+      color: var(--white);
+      padding: 1rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .95rem;
+      margin-top: 2rem;
+      transition: all .3s;
+      box-shadow: 0 4px 22px rgba(37,211,102,.3);
+    }
+
+    .wa-btn:hover {
+      background: #1ebe5a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37,211,102,.4);
+    }
+
+    .wa-btn i { font-size: 1.3rem; }
+
+    .contact-right {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 12px;
+      padding: 2.4rem;
+    }
+
+    .contact-right h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+
+    .badge-list { display: flex; flex-direction: column; gap: .65rem; }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      background: var(--dark-3);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .badge i  { color: var(--gold); font-size: .95rem; flex-shrink: 0; }
+    .badge span { font-size: .82rem; font-weight: 500; color: var(--text); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--dark-2);
+      border-top: 1px solid rgba(201,162,39,.12);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo img { height: 56px; margin: 0 auto 1.25rem; }
+    .footer-tagline { font-size: .85rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .footer-copy    { font-size: .75rem; color: var(--muted); opacity: .55; }
+
+    /* ─── FLOATING WA ────────────────────────────────── */
+    .float-wa {
+      position: fixed;
+      bottom: 1.75rem; right: 1.75rem;
+      z-index: 999;
+      width: 58px; height: 58px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: all .3s;
+    }
+
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+    .float-wa i { font-size: 1.75rem; color: var(--white); }
+
+    /* ─── ANIMATIONS ─────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%     { transform: translateX(-50%) translateY(10px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid    { grid-template-columns: 1fr; }
+      .about-img-wrap { display: none; }
+      .videos-grid   { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .contact-grid  { grid-template-columns: 1fr; gap: 2rem; }
+      .policies-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(10,10,10,.98);
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1.1rem;
+        border-bottom: 1px solid rgba(201,162,39,.15);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger      { display: flex; }
+      .gallery-grid   { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 4rem 1.25rem; }
+      .gallery-grid   { grid-template-columns: 1fr; }
+      .about-chips    { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── FLOATING WHATSAPP ────────────────────────────── -->
+<a class="float-wa" href="https://wa.me/19296507660?text=Hola!%20Me%20podrias%20dar%20la%20informaci%C3%B3n%20y%20precios%20de%20tu%20estudio%3F" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ── LIGHTBOX ─────────────────────────────────────── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ── NAVBAR ───────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <a href="#home"><img src="img/logo.png" alt="Marcos Fermin Studio"></a>
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about"    data-i18n="nav_about">Nosotros</a></li>
+    <li><a href="#services" data-i18n="nav_services">Servicios</a></li>
+    <li><a href="#videos"   data-i18n="nav_videos">Videos</a></li>
+    <li><a href="#contact"  data-i18n="nav_contact">Contacto</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+      <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="img/logo.png" alt="Marcos Fermin Studio" class="hero-logo">
+    <h1 class="hero-tagline" data-i18n="hero_h1">Tu música merece sonar profesional</h1>
+    <p class="hero-subtitle" data-i18n="hero_sub">Grabación · Mezcla · Masterización · Producción Musical</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/19296507660?text=Hola!%20Me%20podrias%20dar%20la%20informaci%C3%B3n%20y%20precios%20de%20tu%20estudio%3F"
+         class="btn-gold" target="_blank" rel="noopener" data-i18n="hero_cta">Reserva tu sesión</a>
+      <a href="#services" class="btn-outline" data-i18n="hero_cta2">Ver servicios</a>
+    </div>
+  </div>
+  <a href="#about" class="scroll-arrow"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-img-wrap">
+        <img src="img/marcosfermininthestudio.jpg" alt="Marcos Fermin en el estudio">
+      </div>
+      <div class="about-text">
+        <div class="section-header">
+          <span class="section-label" data-i18n="about_lbl">El Estudio</span>
+          <h2 class="section-title" data-i18n="about_h2">Donde tus ideas se convierten en música profesional</h2>
+          <div class="section-divider" style="margin-left:0;"></div>
+        </div>
+        <p data-i18n="about_p1">En Marcos Fermin Studio creemos que cada artista merece un sonido de clase mundial. Con años de experiencia en producción musical y grabación, ayudamos a artistas independientes, bandas, compositores y creadores de contenido a llevar su música al siguiente nivel.</p>
+        <p data-i18n="about_p2">Nuestro estudio en Far Rockaway, Queens, cuenta con equipos profesionales de alta gama y un ambiente acústicamente tratado, diseñado para inspirarte y sacar lo mejor de tu proyecto.</p>
+        <p data-i18n="about_p3">Ya sea que necesites grabar tu voz, tus guitarras, producir una canción desde cero o masterizar tu EP, estamos aquí para hacerlo realidad con dedicación y profesionalismo.</p>
+        <div class="about-chips">
+          <div class="chip"><i class="fas fa-microphone"></i><span data-i18n="chip1">Grabación Profesional</span></div>
+          <div class="chip"><i class="fas fa-sliders-h"></i><span data-i18n="chip2">Mezcla y Masterización</span></div>
+          <div class="chip"><i class="fas fa-guitar"></i><span data-i18n="chip3">Músicos de Sesión</span></div>
+          <div class="chip"><i class="fas fa-music"></i><span data-i18n="chip4">Producción Musical</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ───────────────────────────────────────── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="svc_lbl">Lo que ofrecemos</span>
+      <h2 class="section-title" data-i18n="svc_h2">Nuestros Servicios</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- ── VIDEOS ─────────────────────────────────────────── -->
+<section id="videos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="vid_lbl">En acción</span>
+      <h2 class="section-title" data-i18n="vid_h2">Videos Promocionales</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="videos-grid reveal">
+      <div class="ig-wrap">
+        <iframe
+          src="https://www.instagram.com/p/DZtHAoGsP0d/embed/"
+          allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          loading="lazy"
+          title="Marcos Fermin Studio — Video 1">
+        </iframe>
+      </div>
+      <div class="ig-wrap">
+        <iframe
+          src="https://www.instagram.com/p/DZtKSPGBNhP/embed/"
+          allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          loading="lazy"
+          title="Marcos Fermin Studio — Video 2">
+        </iframe>
+      </div>
+      <div class="ig-wrap">
+        <iframe
+          src="https://www.instagram.com/p/DZtNJKwBDMI/embed/"
+          allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          loading="lazy"
+          title="Marcos Fermin Studio — Video 3">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ────────────────────────────────────────── -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="gal_lbl">Nuestro espacio</span>
+      <h2 class="section-title" data-i18n="gal_h2">El Estudio</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('img/studio1.jpg')">
+        <img src="img/studio1.jpg" alt="Studio setup">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/studio2.jpg')">
+        <img src="img/studio2.jpg" alt="Studio workstation">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ── CONTACT ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="ct_lbl">Hablemos</span>
+      <h2 class="section-title" data-i18n="ct_h2">Reserva tu Sesión</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3 data-i18n="ct_sub">¡Estamos listos para trabajar contigo!</h3>
+
+        <div class="cinfo-row">
+          <div class="cinfo-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="cinfo-text">
+            <strong data-i18n="ct_loc_lbl">Ubicación</strong>
+            <span data-i18n="ct_loc">Far Rockaway, Queens, NY</span>
+          </div>
+        </div>
+
+        <div class="cinfo-row">
+          <div class="cinfo-icon"><i class="fas fa-train"></i></div>
+          <div class="cinfo-text">
+            <strong data-i18n="ct_transit_lbl">Acceso</strong>
+            <span data-i18n="ct_transit">Última parada del tren A y del LIRR</span>
+          </div>
+        </div>
+
+        <div class="cinfo-row">
+          <div class="cinfo-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="cinfo-text">
+            <strong>WhatsApp</strong>
+            <span>+1 929-650-7660</span>
+          </div>
+        </div>
+
+        <div class="cinfo-row">
+          <div class="cinfo-icon"><i class="fab fa-instagram"></i></div>
+          <div class="cinfo-text">
+            <strong>Instagram</strong>
+            <span>@marcosfermin</span>
+          </div>
+        </div>
+
+        <a class="wa-btn"
+           href="https://wa.me/19296507660?text=Hola!%20Me%20podrias%20dar%20la%20informaci%C3%B3n%20y%20precios%20de%20tu%20estudio%3F"
+           target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp"></i>
+          <span data-i18n="ct_wa">Escríbenos por WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="contact-right">
+        <h4 data-i18n="ct_why">¿Por qué elegirnos?</h4>
+        <div class="badge-list">
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b1">Ingeniero con experiencia profesional certificada</span></div>
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b2">Sonido moderno, potente y listo para plataformas digitales</span></div>
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b3">Atención personalizada para cada artista</span></div>
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b4">Estudio acústicamente tratado con equipos de alta gama</span></div>
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b5">Amplia colección de guitarras y equipo de amplificación</span></div>
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b6">🇺🇸 English Spoken · 🇩🇴 Se Habla Español</span></div>
+          <div class="badge"><i class="fas fa-check-circle"></i><span data-i18n="b7">Fácil acceso en transporte público — última parada del A y LIRR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-logo"><img src="img/logo.png" alt="Marcos Fermin Studio"></div>
+    <p class="footer-tagline" data-i18n="ft_tag">Donde tus ideas se convierten en música profesional.</p>
+    <p class="footer-copy" data-i18n="ft_copy">© 2025 Marcos Fermin Studio · Far Rockaway, Queens, NY · +1 929-650-7660</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   TRANSLATIONS
+═══════════════════════════════════════════ */
+const TR = {
+  es: {
+    nav_about:    'Nosotros',
+    nav_services: 'Servicios',
+    nav_videos:   'Videos',
+    nav_pricing:  'Precios',
+    nav_policies: 'Políticas',
+    nav_contact:  'Contacto',
+
+    hero_h1:  'Tu música merece sonar profesional',
+    hero_sub: 'Grabación · Mezcla · Masterización · Producción Musical',
+    hero_cta: 'Reserva tu sesión',
+    hero_cta2:'Ver servicios',
+
+    about_lbl: 'El Estudio',
+    about_h2:  'Donde tus ideas se convierten en música profesional',
+    about_p1:  'En Marcos Fermin Studio creemos que cada artista merece un sonido de clase mundial. Con años de experiencia en producción musical y grabación, ayudamos a artistas independientes, bandas, compositores y creadores de contenido a llevar su música al siguiente nivel.',
+    about_p2:  'Nuestro estudio en Far Rockaway, Queens, cuenta con equipos profesionales de alta gama y un ambiente acústicamente tratado, diseñado para inspirarte y sacar lo mejor de tu proyecto.',
+    about_p3:  'Ya sea que necesites grabar tu voz, tus guitarras, producir una canción desde cero o masterizar tu EP, estamos aquí para hacerlo realidad con dedicación y profesionalismo.',
+    chip1: 'Grabación Profesional',
+    chip2: 'Mezcla y Masterización',
+    chip3: 'Músicos de Sesión',
+    chip4: 'Producción Musical',
+
+    svc_lbl: 'Lo que ofrecemos',
+    svc_h2:  'Nuestros Servicios',
+
+    vid_lbl: 'En acción',
+    vid_h2:  'Videos Promocionales',
+
+    gal_lbl: 'Nuestro espacio',
+    gal_h2:  'El Estudio',
+
+    price_lbl:  'Inversión',
+    price_h2:   'Lista de Precios',
+    price_note: '¿Tienes un proyecto especial? ',
+    price_cta:  'Contáctanos para un presupuesto personalizado',
+
+    pol_lbl: 'Transparencia',
+    pol_h2:  'Políticas del Estudio',
+
+    ct_lbl:       'Hablemos',
+    ct_h2:        'Reserva tu Sesión',
+    ct_sub:       '¡Estamos listos para trabajar contigo!',
+    ct_loc_lbl:   'Ubicación',
+    ct_loc:       'Far Rockaway, Queens, NY',
+    ct_transit_lbl:'Acceso',
+    ct_transit:   'Última parada del tren A y del LIRR',
+    ct_wa:        'Escríbenos por WhatsApp',
+    ct_why:       '¿Por qué elegirnos?',
+    b1: 'Ingeniero con experiencia profesional certificada',
+    b2: 'Sonido moderno, potente y listo para plataformas digitales',
+    b3: 'Atención personalizada para cada artista',
+    b4: 'Estudio acústicamente tratado con equipos de alta gama',
+    b5: 'Amplia colección de guitarras y equipo de amplificación',
+    b6: '🇺🇸 English Spoken · 🇩🇴 Se Habla Español',
+    b7: 'Fácil acceso en transporte público — última parada del A y LIRR',
+
+    ft_tag:  'Donde tus ideas se convierten en música profesional.',
+    ft_copy: '© 2025 Marcos Fermin Studio · Far Rockaway, Queens, NY · +1 929-650-7660',
+  },
+
+  en: {
+    nav_about:    'About',
+    nav_services: 'Services',
+    nav_videos:   'Videos',
+    nav_pricing:  'Pricing',
+    nav_policies: 'Policies',
+    nav_contact:  'Contact',
+
+    hero_h1:  'Your music deserves to sound professional',
+    hero_sub: 'Recording · Mixing · Mastering · Music Production',
+    hero_cta: 'Book Your Session',
+    hero_cta2:'View Services',
+
+    about_lbl: 'The Studio',
+    about_h2:  'Where your ideas become professional music',
+    about_p1:  'At Marcos Fermin Studio, we believe every artist deserves world-class sound. With years of experience in music production and recording, we help independent artists, bands, songwriters, and content creators take their music to the next level.',
+    about_p2:  'Our studio in Far Rockaway, Queens, features top-of-the-line professional equipment in an acoustically treated environment designed to inspire you and bring out the best in your project.',
+    about_p3:  'Whether you need to record vocals, guitars, produce a song from scratch, or master your EP, we are here to make it happen with dedication and professionalism.',
+    chip1: 'Professional Recording',
+    chip2: 'Mixing & Mastering',
+    chip3: 'Session Musicians',
+    chip4: 'Music Production',
+
+    svc_lbl: 'What we offer',
+    svc_h2:  'Our Services',
+
+    vid_lbl: 'In action',
+    vid_h2:  'Promotional Videos',
+
+    gal_lbl: 'Our space',
+    gal_h2:  'The Studio',
+
+    price_lbl:  'Investment',
+    price_h2:   'Price List',
+    price_note: 'Have a special project? ',
+    price_cta:  'Contact us for a custom quote',
+
+    pol_lbl: 'Transparency',
+    pol_h2:  'Studio Policies',
+
+    ct_lbl:        'Let\'s talk',
+    ct_h2:         'Book Your Session',
+    ct_sub:        'We\'re ready to work with you!',
+    ct_loc_lbl:    'Location',
+    ct_loc:        'Far Rockaway, Queens, NY',
+    ct_transit_lbl:'Access',
+    ct_transit:    'Last stop on the A train and LIRR',
+    ct_wa:         'Message us on WhatsApp',
+    ct_why:        'Why choose us?',
+    b1: 'Engineer with certified professional experience',
+    b2: 'Modern, powerful sound ready for digital platforms',
+    b3: 'Personalized attention for every artist',
+    b4: 'Acoustically treated studio with high-end equipment',
+    b5: 'Extensive guitar collection and amplification gear',
+    b6: '🇺🇸 English Spoken · 🇩🇴 Se Habla Español',
+    b7: 'Easy public transit access — last stop on A train & LIRR',
+
+    ft_tag:  'Where your ideas become professional music.',
+    ft_copy: '© 2025 Marcos Fermin Studio · Far Rockaway, Queens, NY · +1 929-650-7660',
+  }
+};
+
+/* ═══════════════════════════════════════════
+   SERVICE DATA
+═══════════════════════════════════════════ */
+const SERVICES = {
+  es: [
+    { icon:'fas fa-microphone',   name:'Grabación',                       desc:'Sesión profesional con ingeniero experimentado. Incluye voces, podcasts, audiolibros y más.',            price:'$50 / hora' },
+    { icon:'fas fa-music',        name:'Arreglos Musicales',               desc:'Arreglos musicales personalizados adaptados a las necesidades específicas de tu canción.',               price:'$700' },
+    { icon:'fas fa-sliders-h',    name:'Mezcla',                           desc:'Mezcla profesional para mejorar el balance, la profundidad y la claridad de tu pista.',                  price:'$300 / canción' },
+    { icon:'fas fa-compact-disc', name:'Masterización',                    desc:'Pulido final para que tu canción cumpla los estándares de la industria y suene increíble en todas las plataformas.', price:'$200 / canción' },
+    { icon:'fas fa-guitar',       name:'Músicos de Sesión',                desc:'Guitarra, bajo, teclados y otros instrumentos grabados por músicos expertos para tu proyecto.',          price:'$100 / instrumento / canción' },
+    { icon:'fas fa-film',         name:'Postproducción de Video Musical',  desc:'Sincronización de audio, mejora y diseño sonoro para que tu video musical luzca y suene perfecto.',     price:'$400' },
+    { icon:'fas fa-bullhorn',     name:'Jingles y Música Comercial',       desc:'Música personalizada para comerciales, jingles corporativos o necesidades de branding.',                 price:'$800' },
+    { icon:'fas fa-tools',        name:'Restauración de Audio',            desc:'Limpieza y restauración de grabaciones ruidosas o dañadas para recuperar la calidad original.',          price:'$150 / hora' },
+    { icon:'fas fa-headphones',   name:'Consultoría / Coaching',           desc:'Asesoramiento profesional para mejorar tu producción musical o la dirección de tu proyecto.',            price:'$50 / hora' },
+  ],
+  en: [
+    { icon:'fas fa-microphone',   name:'Recording',                        desc:'Professional quality session with an experienced engineer. Includes voice overs, podcasts, audiobooks.',  price:'$50 / hour' },
+    { icon:'fas fa-music',        name:'Musical Arrangements',             desc:'Custom musical arrangements tailored to the specific needs of your song.',                               price:'$700' },
+    { icon:'fas fa-sliders-h',    name:'Mixing',                           desc:'Professional mixing to enhance the balance, depth, and clarity of your track.',                          price:'$300 / song' },
+    { icon:'fas fa-compact-disc', name:'Mastering',                        desc:'Final polish to meet industry standards so your song sounds great on every platform.',                   price:'$200 / song' },
+    { icon:'fas fa-guitar',       name:'Session Musicians',                desc:'Guitar, bass, keys, and more — high-quality performances by skilled session musicians.',                 price:'$100 / instrument / song' },
+    { icon:'fas fa-film',         name:'Music Video Post-Production',      desc:'Audio syncing, enhancement, and sound design to make your music video look and sound perfect.',         price:'$400' },
+    { icon:'fas fa-bullhorn',     name:'Custom Jingles & Commercial Music',desc:'Personalized music for commercials, corporate jingles, or branding needs.',                              price:'$800' },
+    { icon:'fas fa-tools',        name:'Audio Restoration',                desc:'Cleaning and restoring noisy or damaged recordings to recover the original quality.',                    price:'$150 / hour' },
+    { icon:'fas fa-headphones',   name:'Consultation / Production Coaching',desc:'Professional guidance on improving your music production or project direction.',                       price:'$50 / hour' },
+  ]
+};
+
+/* ═══════════════════════════════════════════
+   POLICY DATA
+═══════════════════════════════════════════ */
+const POLICIES = {
+  es: [
+    { title:'Política de Pago',                   body:'Todas las sesiones deben pagarse en su totalidad al final del horario programado, a menos que se acuerde lo contrario. Ningún archivo será entregado hasta que se reciba el pago completo.' },
+    { title:'Política de Cancelación',            body:'Las cancelaciones o reprogramaciones deben solicitarse con al menos 48 horas de anticipación. De lo contrario, se cobrará una tarifa de cancelación equivalente al 50% del costo de la sesión.' },
+    { title:'Daño al Equipo',                     body:'Los clientes son financieramente responsables por cualquier daño al equipo del estudio causado por negligencia o mal uso durante su sesión.' },
+    { title:'Derechos de Autor y Licencias',      body:'Marcos Fermin Studio se reserva el derecho de usar material grabado para fines promocionales, a menos que se indique lo contrario en un acuerdo firmado. Los derechos de autor de obras originales permanecen con el cliente.' },
+    { title:'Conducta en la Sesión',              body:'Comportamientos irrespetuosos o disruptivos resultarán en la terminación inmediata de la sesión sin reembolso.' },
+    { title:'Almacenamiento de Archivos',         body:'Los archivos de las sesiones se almacenarán durante 30 días después de completar el proyecto. Después de ese período, el almacenamiento no está garantizado a menos que se firme un acuerdo adicional.' },
+    { title:'Confidencialidad',                   body:'Todas las grabaciones y proyectos se tratarán como confidenciales y no serán compartidos ni divulgados sin el consentimiento previo del cliente.' },
+    { title:'Exoneración de Responsabilidad',     body:'Marcos Fermin Studio no es responsable por lesiones personales, artículos perdidos o retrasos causados por circunstancias imprevistas.' },
+    { title:'Política de Reservas',               body:'Se requiere un depósito no reembolsable del 50% para confirmar la reserva de cualquier sesión o servicio.' },
+    { title:'Derechos y Responsabilidades del Cliente', body:'Los clientes son responsables de garantizar que toda la música utilizada esté licenciada o sea de su propiedad. Marcos Fermin Studio no es responsable de violaciones de derechos de autor.' },
+  ],
+  en: [
+    { title:'Payment Policy',                     body:'All sessions must be paid in full at the end of the scheduled time unless otherwise agreed. No files will be released until full payment is received.' },
+    { title:'Cancellation Policy',                body:'Cancellations or rescheduling must be requested at least 48 hours in advance. Failure to do so will result in a cancellation fee equal to 50% of the scheduled session cost.' },
+    { title:'Equipment Damage',                   body:'Clients are financially responsible for any damage to studio equipment caused by their negligence or misuse during their session.' },
+    { title:'Copyright and Licensing',            body:'Marcos Fermin Studio retains the right to use recorded material for promotional purposes unless otherwise stated in a signed agreement. All copyrights for original works remain with the client.' },
+    { title:'Session Conduct',                    body:'Disrespectful or disruptive behavior will result in immediate termination of the session without a refund.' },
+    { title:'Storage of Files',                   body:'Session files will be stored for 30 days after project completion. Beyond that period, storage is not guaranteed unless an additional storage agreement is signed.' },
+    { title:'Confidentiality',                    body:'All recordings and projects will be treated as confidential and will not be shared or disclosed without prior client consent.' },
+    { title:'Liability Waiver',                   body:'Marcos Fermin Studio is not responsible for personal injuries, lost items, or delays caused by unforeseen circumstances.' },
+    { title:'Booking Policy',                     body:'A non-refundable deposit of 50% is required to confirm the booking of any session or service.' },
+    { title:"Client's Rights and Responsibilities", body:"Clients are responsible for ensuring all music used in recordings is licensed or owned by them. Marcos Fermin Studio is not liable for copyright violations." },
+  ]
+};
+
+/* ═══════════════════════════════════════════
+   RENDERERS
+═══════════════════════════════════════════ */
+function renderServices(lang) {
+  document.getElementById('services-grid').innerHTML =
+    SERVICES[lang].map(s => `
+      <div class="svc-card">
+        <div class="svc-icon"><i class="${s.icon}"></i></div>
+        <div class="svc-name">${s.name}</div>
+        <div class="svc-desc">${s.desc}</div>
+        <div class="svc-price">${s.price}</div>
+      </div>`).join('');
+}
+
+function renderPricing(lang) {
+  document.getElementById('pricing-grid').innerHTML =
+    SERVICES[lang].map(s => `
+      <div class="price-card">
+        <div class="price-name">${s.name}</div>
+        <div class="price-amount">${s.price}</div>
+        <div class="price-desc">${s.desc}</div>
+      </div>`).join('');
+}
+
+function renderPolicies(lang) {
+  document.getElementById('policies-grid').innerHTML =
+    POLICIES[lang].map((p, i) => `
+      <div class="policy-item" id="pol-${i}">
+        <div class="policy-hd" onclick="togglePolicy(${i})">
+          <div class="policy-num">${i + 1}</div>
+          <div class="policy-name">${p.title}</div>
+          <i class="fas fa-chevron-down policy-chevron"></i>
+        </div>
+        <div class="policy-bd"><p>${p.body}</p></div>
+      </div>`).join('');
+}
+
+function togglePolicy(i) {
+  document.getElementById(`pol-${i}`).classList.toggle('open');
+}
+
+/* ═══════════════════════════════════════════
+   LANGUAGE SWITCH
+═══════════════════════════════════════════ */
+let lang = 'es';
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('btn-es').classList.toggle('active', l === 'es');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (TR[l][k] !== undefined) el.textContent = TR[l][k];
+  });
+
+  renderServices(l);
+  renderPricing(l);
+  renderPolicies(l);
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR SCROLL + HAMBURGER
+═══════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50);
+});
+
+function toggleMenu() {
+  const links = document.getElementById('nav-links');
+  const ham   = document.getElementById('hamburger');
+  links.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('#nav-links a')) {
+    document.getElementById('nav-links').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+});
+
+/* ═══════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════ */
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ═══════════════════════════════════════════
+   HERO KEN BURNS
+═══════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  document.getElementById('hero-bg').classList.add('ken-burns');
+  if (window.instgrm) window.instgrm.Embeds.process();
+});
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+setLang('es');
+</script>
+</body>
+</html>
